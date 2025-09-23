@@ -2,25 +2,14 @@ const mongoose = require("mongoose");
 
 const plateSchema = new mongoose.Schema(
   {
-    car: {
-      type: mongoose.Schema.Types.ObjectId,
-      ref: "Car",
-      required: true,
-    },
-    plateNumber: {
-      type: String,
-      unique: true,
-      required: true,
-      match: /^[0-9]{2}[A-Z]{1,3}[0-9]{3}$/,
-    },
-    issuedDate: {
-      type: Date,
-      default: Date.now,
-    },
-    isActive: {
-      type: Boolean,
-      default: true,
-    },
+    plateNumber: { type: String, required: true, unique: true },
+    lotNumber: { type: Number, required: true },
+    category: { type: String, enum: ["Физ.лицо", "Юр.лицо"], default: "Физ.лицо" },
+    startingPrice: { type: Number, required: true },
+    currentPrice: { type: Number, default: 0 },
+    endDate: { type: Date, required: true },
+    region: { type: String, required: true },
+    status: { type: String, enum: ["open", "closed"], default: "open" },
   },
   { timestamps: true }
 );

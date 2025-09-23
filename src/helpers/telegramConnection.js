@@ -3,11 +3,9 @@ const User = require("../model/userModel");
 
 const TELEGRAM_BOT_TOKEN = process.env.TELEGRAM_BOT_TOKEN;
 
-// Botni yaratish
 const bot = new TelegramBot(TELEGRAM_BOT_TOKEN, { polling: false });
 
 /**
- * Auction g'olibiga habar yuborish
  * @param {String} userId
  * @param {String} plateNumber
  */
@@ -21,8 +19,8 @@ const notifyAuctionWinner = async (userId, plateNumber) => {
     }
 
     const message = `🎉 Tabriklaymiz, ${user.username}!\n` +
-                    `🏆 Siz ${plateNumber} raqamli plate auksionini yutib oldingiz!\n` +
-                    `⏳ Iltimos, 15 kun ichida olib keting.`;
+      `🏆 Siz ${plateNumber} raqamli plate auksionini yutib oldingiz!\n` +
+      `⏳ Iltimos, 15 kun ichida olib keting.`;
 
     await bot.sendMessage(user.telegramChatId || user.telegramUsername, message);
     console.log(`✅ Auction g'olibiga xabar yuborildi: ${user.username}`);
@@ -32,7 +30,6 @@ const notifyAuctionWinner = async (userId, plateNumber) => {
 };
 
 /**
- * Plate sotib oluvchiga habar yuborish
  * @param {String} userId
  * @param {String} plateNumber
  */
@@ -46,8 +43,8 @@ const notifyPlateBuyer = async (userId, plateNumber) => {
     }
 
     const message = `👋 Salom, ${user.username}!\n` +
-                    `🛒 Siz ${plateNumber} raqamli plate ni muvaffaqiyatli sotib oldingiz.\n` +
-                    `✅ Uni bugungi kundan boshlab ishlatishingiz mumkin.`;
+      `🛒 Siz ${plateNumber} raqamli plate ni muvaffaqiyatli sotib oldingiz.\n` +
+      `✅ Uni bugungi kundan boshlab ishlatishingiz mumkin.`;
 
     await bot.sendMessage(user.telegramChatId || user.telegramUsername, message);
     console.log(`✅ Plate sotib oluvchiga xabar yuborildi: ${user.username}`);

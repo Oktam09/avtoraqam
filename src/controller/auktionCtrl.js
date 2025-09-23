@@ -3,7 +3,7 @@ const Plate = require("../model/plateModel");
 const User = require("../model/userModel");
 const { sendTelegramMessage } = require("../helpers/telegramConnection");
 
-exports.createAuction = async (req, res) => {
+const createAuction = async (req, res) => {
   try {
     const { plateId, startingPrice } = req.body;
 
@@ -26,7 +26,7 @@ exports.createAuction = async (req, res) => {
   }
 };
 
-exports.placeBid = async (req, res) => {
+const placeBid = async (req, res) => {
   try {
     const { auctionId } = req.params;
     const { bidAmount } = req.body;
@@ -48,9 +48,7 @@ exports.placeBid = async (req, res) => {
 
     const user = await User.findById(req.user.id);
     if (user.balance < bidAmount) {
-      return res
-        .status(400)
-        .json({ message: "Balansingiz yetarli emas" });
+      return res.status(400).json({ message: "Balansingiz yetarli emas" });
     }
 
     auction.currentPrice = bidAmount;
@@ -63,7 +61,7 @@ exports.placeBid = async (req, res) => {
   }
 };
 
-exports.closeAuction = async (req, res) => {
+const closeAuction = async (req, res) => {
   try {
     const { auctionId } = req.params;
 
@@ -97,4 +95,11 @@ exports.closeAuction = async (req, res) => {
   } catch (error) {
     res.status(500).json({ message: "Server xatosi", error: error.message });
   }
+};
+
+// 🔽 Pastda export
+module.exports = {
+  createAuction,
+  placeBid,
+  closeAuction,
 };

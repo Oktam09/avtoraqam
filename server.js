@@ -11,8 +11,8 @@ dotenv.config();
 
 const authRouter = require("./src/router/authRouter");
 const auctionRouter = require("./src/router/auktionRouter");
-const carRouter = require("./src/router/carRouter")
 const telegramRouter = require("./src/router/telegeramRouter");
+const plateRouter = require("./src/router/plateRouter")
 // const adminRouter = require("./src/router/adminRouter")
 
 
@@ -35,9 +35,9 @@ app.use(
 
 
 app.use("/api", authRouter);
-app.use("/api ", auctionRouter)
-app.use("api", carRouter)
+app.use("/api/auction ", auctionRouter)
 app.use("/api/telegram", telegramRouter);
+app.use("/api/plate/create", plateRouter)
 // app.use("api", adminRouter)
 
 

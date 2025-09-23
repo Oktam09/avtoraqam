@@ -14,7 +14,7 @@ if (!JWT_SECRET_KEY) {
 const authCtrl = {
   signup: async (req, res) => {
     try {
-      const { username, password, email, bio, role, telegram } = req.body;
+      const { username, password, email, telegram } = req.body;
 
       if (!username || !password || !email) {
         return res
@@ -64,24 +64,19 @@ const authCtrl = {
           message: "Parol kamida 4 ta belgidan iborat bo'lishi kerak!",
         });
       }
-
       const hashedPassword = await bcrypt.hash(password, 10);
 
       const newUser = new User({
         username,
         password: hashedPassword,
         email,
-        role: role || "user",
-        bio,
         telegram: cleanTelegram,
       });
       await newUser.save();
 
-      const token = jwt.sign(
-        { id: newUser._id, role: newUser.role },
-        JWT_SECRET_KEY,
-        { expiresIn: "12h" }
-      );
+      const token = jwt.sign({ id: newUser._id }, JWT_SECRET_KEY, {
+        expiresIn: "12h",
+      });
 
       const { password: _, ...userData } = newUser._doc;
 
@@ -119,11 +114,9 @@ const authCtrl = {
         return res.status(400).json({ message: "Parol noto'g'ri" });
       }
 
-      const token = jwt.sign(
-        { id: user._id, role: user.role },
-        JWT_SECRET_KEY,
-        { expiresIn: "7d" }
-      );
+      const token = jwt.sign({ id: user._id }, JWT_SECRET_KEY, {
+        expiresIn: "7d",
+      });
 
       const { password: _, ...userData } = user._doc;
 
