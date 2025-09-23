@@ -1,7 +1,6 @@
 const User = require("../model/userModel");
 const Auction = require("../model/auktionModel");
 const Plate = require("../model/plateModel");
-const Car = require("../model/CarModel");
 
 const adminCtrl = {
   // 📊 Statistika olish
@@ -9,7 +8,6 @@ const adminCtrl = {
     try {
       const totalUsers = await User.countDocuments();
       const totalPlates = await Plate.countDocuments();
-      const totalCars = await Car.countDocuments();
       const totalAuctions = await Auction.countDocuments();
 
       const topPlates = await Auction.find()
