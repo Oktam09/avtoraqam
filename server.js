@@ -13,7 +13,7 @@ const authRouter = require("./src/router/authRouter");
 const auctionRouter = require("./src/router/auktionRouter");
 const telegramRouter = require("./src/router/telegeramRouter");
 const plateRouter = require("./src/router/plateRouter")
-// const adminRouter = require("./src/router/adminRouter")
+const adminRouter = require("./src/router/adminRouter")
 
 
 
