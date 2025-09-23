@@ -37,7 +37,7 @@ app.use(
 app.use("/api", authRouter);
 app.use("/api/auction ", auctionRouter)
 app.use("/api/telegram", telegramRouter);
-app.use("/api/plate/create", plateRouter)
+app.use("/api/plate", plateRouter)
 app.use("api", adminRouter)
 
 
