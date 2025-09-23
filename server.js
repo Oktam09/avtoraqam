@@ -38,7 +38,7 @@ app.use("/api", authRouter);
 app.use("/api/auction ", auctionRouter)
 app.use("/api/telegram", telegramRouter);
 app.use("/api/plate/create", plateRouter)
-// app.use("api", adminRouter)
+app.use("api", adminRouter)
 
 
 const PORT = process.env.PORT || 5000;
